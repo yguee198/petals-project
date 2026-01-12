@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<link rel="stylesheet" href="./styles/output.css">
+<body>
+   
+   <div class="min-h-screen w-full bg-black">
+    <!-- Navbar -->
+     <div class="w-full border-b border-white/30 p-4  flex items-center justify-between">
+    <!-- Logo -->
+     <div class="flex items-center gap-x-1">
+        <i data-lucide="sprout" class="text-green-600">
+        </i>
+        <h1 class="text-white text-xl ">Petal</h1>
+
+     </div>
+     <div class="flex justify-center gap-7  ">
+                <!-- Links -->
+                <a href="index.html" class="text-white hover:bg-green-600 p-2 rounded duration-200">Home</a>
+                <a href="" class="text-white hover:bg-green-600 p-2 rounded duration-200">About</a>
+                <a href="" class="text-white hover:bg-green-600 p-2 rounded duration-200">Contact Us</a>
+            </div>
+            <div class="flex ">
+              <ul id="quantity" class="text-white text-2xl"></ul>
+                <a href="cart.html"><i data-lucide="shopping-cart" class="text-green-600"></i></a>
+            </div>
+     <!-- Menu -->
+      <div class="md:hidden">
+        <i data-lucide="text-align-start" class="text-white"></i>
+      </div>
+      <!-- Right side -->
+      
+     </div>
+     <!-- Sec section -->
+     <div class="hello-img-bg bg-center bg-cover p-5 rounded-xl w-full flex flex-col items-end justify-end">
+  <div class="text-white/90 ">
+    <h1>-Collections</h1>
+    <h1 class="text-2xl">Explore the various Collection of <br>wink collections</h1>
+    <div class="">Do not miss out to shop collection from us! <br> you'll n't be left down</div>
+  </div>
+  
+</div>
+<div class="relative w-full max-w-sm mx-auto mt-8">
+
+  <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-white"></i>
+  
+
+  <input
+    type="text"
+    id="searchInput"
+    onkeyup="searchProduct(); filterProducts()"
+    placeholder="Search something..."
+   class="w-full border border-white rounded-2xl py-2 pl-10 bg-transparent mt-[30px] text-white justify-center flex"
+
+  />
+
+  <!-- ABSOLUTE SEARCH RESULT -->
+  <ul
+    id="productList"
+    class="absolute top-full left-0 w-full mt-2 bg-black/90 backdrop-blur-md
+           border border-white/20 rounded-lg z-50 max-h-60 overflow-y-auto"
+  ></ul>
+
+</div>
+
+
+ <!-- Layout: Sidebar + Products -->
+ <div class="flex flex-col md:flex-row gap-6 p-4">
+
+  <!-- Sidebar Filters -->
+  <aside class="w-full md:w-64 bg-white/5 border border-white/10 rounded-xl p-4 text-white">
+    <h2 class="text-lg font-semibold mb-3">Filters</h2>
+
+    <div class="mb-3">
+      <label class="block mb-1">Category</label>
+      <select id="categoryFilter" onchange="filterProducts()" class="w-full bg-transparent  border border-white/20 rounded px-2 py-1">
+        <option value="all" class="text-black">All</option>
+        <option value="poppy" class="text-black">Poppy</option>
+        <option value="lotus" class="text-black">Lotus</option>
+        <option value="hibiscus" class="text-black">Hibiscus</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="block mb-1">Price range</label>
+      <div class="flex gap-2">
+        <input id="minPrice" type="number" placeholder="Min" oninput="filterProducts()" class="w-1/2 bg-transparent border border-white/20 rounded px-2 py-1">
+        <input id="maxPrice" type="number" placeholder="Max" oninput="filterProducts()" class="w-1/2 bg-transparent border border-white/20 rounded px-2 py-1">
+      </div>
+    </div>
+
+    <div class="flex gap-2">
+      <button onclick="clearFilters()" class="bg-green-600 px-3 py-1 rounded">Clear</button>
+    </div>
+  </aside>
+
+  <!-- Products grid -->
+  <div id="products" class="flex-1">
+    <ul class="flex flex-wrap gap-6 justify-end">
+
+  <!-- CARD -->
+  <li data-name="White Poppy" data-price="9" data-category="poppy" class="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4 w-52 hover:bg-white/20 transition">
+    <img
+      src="./assets/images/white poppy.jpg"
+      alt="White Poppy"
+      class="w-full h-40 object-cover rounded-lg"
+    />
+
+    <div class="mt-4 flex justify-between items-center">
+      <h3 class="text-white font-semibold text-lg">
+        White Poppy
+      </h3>
+      <span class="bg-blue-50 text-black text-sm px-3 py-1 rounded-full">
+        $9
+      </span>
+    </div>
+
+    <div class="mt-3 flex justify-end">
+      <button onclick="addCart('White Poppy', 9, './assets/images/white poppy.jpg')" class="cursor-pointer bg-transparent border-none">
+        <i data-lucide="shopping-cart" class="text-white hover:scale-110 transition"></i>
+      </button>
+    </div>
+  </li>
+
+  <!-- CARD -->
+  <li data-name="Red Poppy" data-price="5" data-category="poppy" class="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4 w-52 hover:bg-white/20 transition">
+    <img
+      src="./assets/images/red poppy.jpg"
+      alt="Red Poppy"
+      class="w-full h-40 object-cover rounded-lg"
+    />
+
+    <div class="mt-4 flex justify-between items-center">
+      <h3 class="text-white font-semibold text-lg">
+        Red Poppy
+      </h3>
+      <span class="bg-blue-50 text-black text-sm px-3 py-1 rounded-full">
+        $5
+      </span>
+    </div>
+
+    <div class="mt-3 flex justify-end">
+      <button onclick="addCart('Red Poppy', 5, './assets/images/red poppy.jpg')" class="cursor-pointer bg-transparent border-none">
+        <i data-lucide="shopping-cart" class="text-white hover:scale-110 transition"></i>
+      </button>
+    </div>
+  </li>
+
+  <!-- CARD -->
+  <li data-name="Hibiscus" data-price="4" data-category="hibiscus" class="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4 w-52 hover:bg-white/20 transition">
+    <img
+      src="./assets/images/Hibiscus.jpg"
+      alt="Hibiscus"
+      class="w-full h-40 object-cover rounded-lg"
+    />
+
+    <div class="mt-4 flex justify-between items-center">
+      <h3 class="text-white font-semibold text-lg">
+        Hibiscus
+      </h3>
+      <span class="bg-blue-50 text-black text-sm px-3 py-1 rounded-full">
+        $4
+      </span>
+    </div>
+
+    <div class="mt-3 flex justify-end">
+      <button onclick="addCart('Hibiscus', 4, './assets/images/Hibiscus.jpg')" class="cursor-pointer bg-transparent border-none">
+        <i data-lucide="shopping-cart" class="text-white hover:scale-110 transition"></i>
+      </button>
+    </div>
+  </li>
+  
+
+  <!-- CARD -->
+  <li data-name="Sacred Lotus" data-price="8" data-category="lotus" class="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4 w-52 hover:bg-white/20 transition">
+    <img
+      src="./assets/images/sacred lotus.jpg"
+      alt="Sacred Lotus"
+      class="w-full h-40 object-cover rounded-lg"
+    />
+
+    <div class="mt-4 flex justify-between items-center">
+      <h3 class="text-white font-semibold text-lg">
+        Sacred Lotus
+      </h3>
+      <span class="bg-blue-50 text-black text-sm px-3 py-1 rounded-full">
+        $8
+      </span>
+    </div>
+
+    <div class="mt-3 flex justify-end">
+      <button onclick="addCart('Sacred Lotus', 8, './assets/images/sacred lotus.jpg')" class="cursor-pointer bg-transparent border-none">
+        <i data-lucide="shopping-cart" class="text-white hover:scale-110 transition"></i>
+      </button>
+    </div>
+  </li>
+
+  <!-- CARD -->
+  <li data-name="Oriental Poppy" data-price="2" data-category="poppy" class="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4 w-52 hover:bg-white/20 transition">
+    <img
+      src="./assets/images/orient poppy.jpg"
+      alt="Oriental Poppy"
+      class="w-full h-40 object-cover rounded-lg"
+    />
+
+    <div class="mt-4 flex justify-between items-center">
+      <h3 class="text-white font-semibold text-lg">
+        Oriental Poppy
+      </h3>
+      <span class="bg-blue-50 text-black text-sm px-3 py-1 rounded-full">
+        $2
+      </span>
+    </div>
+
+    <div class="mt-3 flex justify-end">
+      <button onclick="addCart('Oriental Poppy', 2, './assets/images/orient poppy.jpg')" class="cursor-pointer bg-transparent border-none">
+        <i data-lucide="shopping-cart" class="text-white hover:scale-110 transition"></i>
+      </button>
+    </div>
+  </li>
+
+  <!-- CARD -->
+  <li data-name="Purple Lotus" data-price="10" data-category="lotus" class="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4 w-52 hover:bg-white/20 transition">
+    <img
+      src="./assets/images/purple lotus.jpg"
+      alt="Purple Lotus"
+      class="w-full h-40 object-cover rounded-lg"
+    />
+
+    <div class="mt-4 flex justify-between items-center">
+      <h3 class="text-white font-semibold text-lg">
+        Purple Lotus
+      </h3>
+      <span class="bg-blue-50 text-black text-sm px-3 py-1 rounded-full">
+        $10
+      </span>
+    </div>
+
+    <div class="mt-3 flex justify-end">
+      <button onclick="addCart('Purple Lotus', 10, './assets/images/purple lotus.jpg')" class="cursor-pointer bg-transparent border-none">
+        <i data-lucide="shopping-cart" class="text-white hover:scale-110 transition"></i>
+      </button>
+    </div>
+  </li>
+
+    </ul>
+  </div>
+
+ </div>
+
+
+   <script src="./node_modules/lucide/dist/umd/lucide.js"></script>
+   <script src="./script/index.js"></script>
+  
+
+   
+</body>
+</html>

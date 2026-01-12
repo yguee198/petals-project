@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+.hello-img-bg{
+    background-image: url("/assets/images/white\ poppy.jpg");
+}

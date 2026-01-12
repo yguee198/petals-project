@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Petal</title>
+    <link rel="stylesheet" href="./styles/output.css">
+</head>
+<body>
+    <div class="min-h-screen w-full bg-black text-white">
+        <!-- Navbar -->
+        <div class="w-full border-b border-white/30 p-4 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-x-1">
+                <i data-lucide="sprout" class="text-green-600"></i>
+                <h1 class="text-white text-xl">Petal</h1>
+            </div>
+            <div class="flex justify-center gap-7  ">
+                <!-- Links -->
+                <a href="index.html" class="text-white hover:bg-green-600 p-2 rounded duration-200">Home</a>
+                <a href="" class="text-white hover:bg-green-600 p-2 rounded duration-200">About</a>
+                <a href="" class="text-white hover:bg-green-600 p-2 rounded duration-200">Contact Us</a>
+            </div>
+                <a href="cart.html" class="text-white hover:bg-green-600 duration-200 p-2 rounded">Cart</a>
+            <!-- Menu -->
+            <div class="md:hidden">
+                <i data-lucide="text-align-start" class="text-white"></i>
+            </div>
+            <!-- Right side -->
+           
+        </div>
+
+        <!-- Cart Section -->
+        <div class="p-5">
+            <h2 class="text-2xl mb-4">Your Cart</h2>
+            <div id="cart-items" class="space-y-4">
+                <!-- Cart items will be populated here by JavaScript -->
+                <p class="text-gray-400">Your cart is empty.</p>
+            </div>
+            <div class="mt-8">
+                <div class="flex justify-between items-center">
+                    <span class="text-xl">Total: $<span id="cart-total">0.00</span></span>
+                    <button class="bg-green-600 text-white px-6 py-2 rounded-xl hover:bg-green-700 duration-200">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <script src="./node_modules/lucide/dist/umd/lucide.js"></script>
+   <script src="./script/index.js"></script>
+</body>
+</html>
